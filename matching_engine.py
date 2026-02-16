@@ -25,15 +25,15 @@ class OrderBook:
         return len(self.bids) + len(self.asks)
 
     def add(self, order):
-        if order.directoin == 'buy':
+        if order.side == 'buy':
             self.bids.insert(self.bids.bisect_right(order), order)
-        elif order.direction == 'sell':
+        elif order.side == 'sell':
             self.asks.insert(self.asks.bisect_right(order), order)
 
     def remove(self, order):
-        if order.direction == 'buy':
+        if order.side == 'buy':
             self.bids.remove(order)
-        elif order.direction == 'sell':
+        elif order.side == 'sell':
             self.asks.remove(order)
     
     def plot(self):
@@ -74,7 +74,7 @@ class OrderBook:
 class MatchingEngine:
     def __init__(self, threaded=False):
         self.queue = deque()
-        self.orderbook = Orderbook()
+        self.orderbook = OrderBook()
         self.trades = deque()
         self.threaded = threaded
         if self.threaded:

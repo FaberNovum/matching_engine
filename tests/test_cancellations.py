@@ -2,13 +2,10 @@ import matching_engine as me
 
 
 def build_order(side, price, quantity):
-    order = me.Order("limit", side, price, quantity)
-    setattr(order, "direction", side)
-    return order
+    return me.Order("limit", side, price, quantity)
 
 
 def build_engine_with_book(bids, asks):
-    setattr(me, "Orderbook", me.OrderBook)
     engine = me.MatchingEngine(threaded=False)
     engine.orderbook = me.OrderBook(bids=bids, asks=asks)
     return engine
